@@ -6,29 +6,34 @@ interface QuestionCardProps {
   question: Question;
 }
 
-const DIFFICULTY_COLORS = {
-  easy: 'bg-green-100 text-green-700',
-  medium: 'bg-amber-100 text-amber-700',
-  hard: 'bg-red-100 text-red-700',
+// Map category → accent color for the left border
+const CATEGORY_ACCENT: Record<string, string> = {
+  behavioral: 'border-l-forest',
+  case: 'border-l-mint',
+  situational: 'border-l-gold',
+};
+
+const DIFFICULTY_CHIP: Record<string, string> = {
+  easy: 'bg-mint/15 text-mint',
+  medium: 'bg-gold/25 text-gold-dark',
+  hard: 'bg-charcoal/10 text-charcoal/70',
 };
 
 export function QuestionCard({ question }: QuestionCardProps) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+    <div className={cn(
+      'bg-white rounded-2xl border border-charcoal/10 border-l-4 p-7 space-y-5',
+      CATEGORY_ACCENT[question.category] ?? 'border-l-charcoal/20'
+    )}>
       <div className="flex flex-wrap gap-2">
-        <span className="inline-flex items-center rounded-full bg-indigo-100 text-indigo-700 px-3 py-1 text-xs font-medium">
+        <span className="chip bg-charcoal/8 text-charcoal/60">
           {CATEGORY_LABELS[question.category]}
         </span>
-        <span
-          className={cn(
-            'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium',
-            DIFFICULTY_COLORS[question.difficulty]
-          )}
-        >
+        <span className={cn('chip', DIFFICULTY_CHIP[question.difficulty])}>
           {DIFFICULTY_LABELS[question.difficulty]}
         </span>
       </div>
-      <p className="text-lg font-medium text-slate-800 leading-relaxed">
+      <p className="font-display text-2xl font-medium text-ink leading-snug">
         {question.text}
       </p>
     </div>

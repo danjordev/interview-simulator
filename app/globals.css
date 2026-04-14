@@ -2,22 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background-color: #f8fafc;
-  color: #0f172a;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  background-color: #EEEAE3;
+  color: #1A1A1A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* ── Decorative card circle (bottom-right ornament like PrepFlow) ── */
+.card-circle {
+  position: absolute;
+  bottom: -24px;
+  right: -24px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  opacity: 0.18;
+  background: currentColor;
+  pointer-events: none;
+}
+
+.card-circle-sm {
+  position: absolute;
+  bottom: -12px;
+  right: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  opacity: 0.12;
+  background: currentColor;
+  pointer-events: none;
+}
+
+/* ── Serif display utility ── */
 @layer utilities {
+  .font-display {
+    font-family: var(--font-cormorant), Georgia, serif;
+  }
+
   .streaming-cursor::after {
     content: '|';
     animation: blink 1s step-end infinite;
     margin-left: 1px;
+  }
+
+  /* Pill chip */
+  .chip {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase;
+  }
+
+  /* Outlined pill button */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal/30 bg-transparent px-5 py-2 text-sm font-medium text-charcoal transition-all hover:border-charcoal hover:bg-charcoal hover:text-cream;
+  }
+
+  /* Filled dark button */
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-medium text-cream transition-all hover:bg-charcoal-800;
+  }
+
+  /* Ghost light button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-200 bg-cream-50 px-5 py-2.5 text-sm font-medium text-charcoal-700 transition-all hover:border-charcoal/20 hover:bg-white;
   }
 }

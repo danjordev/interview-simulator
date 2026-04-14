@@ -1,5 +1,5 @@
 interface ProgressBarProps {
-  current: number; // 1-based
+  current: number;
   total: number;
 }
 
@@ -8,15 +8,15 @@ export function ProgressBar({ current, total }: ProgressBarProps) {
 
   return (
     <div className="w-full">
-      <div className="flex justify-between items-center mb-2">
-        <span className="text-sm font-medium text-slate-600">
+      <div className="flex justify-between items-center mb-2.5">
+        <span className="text-xs font-medium uppercase tracking-widest text-charcoal/40">
           Question {current} of {total}
         </span>
-        <span className="text-sm text-slate-400">{pct}%</span>
+        <span className="text-xs text-charcoal/30">{pct}%</span>
       </div>
-      <div className="w-full bg-slate-200 rounded-full h-2">
+      <div className="w-full bg-charcoal/10 rounded-full h-1">
         <div
-          className="bg-indigo-600 h-2 rounded-full transition-all duration-500"
+          className="bg-charcoal h-1 rounded-full transition-all duration-700"
           style={{ width: `${pct}%` }}
         />
       </div>

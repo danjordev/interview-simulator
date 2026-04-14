@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { loadSession, saveSession, getCurrentQuestion } from '@/lib/session';
 import type { AnswerMode, SessionState } from '@/lib/types';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -22,40 +22,30 @@ export default function InterviewPage() {
 
   useEffect(() => {
     const s = loadSession();
-    if (!s || !s.questions.length) {
-      router.replace('/setup');
-      return;
-    }
+    if (!s || !s.questions.length) { router.replace('/setup'); return; }
     setSession(s);
   }, [router]);
 
   if (!session) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
+      <div className="min-h-screen bg-cream flex items-center justify-center">
+        <Loader2 className="h-5 w-5 animate-spin text-charcoal/40" />
       </div>
     );
   }
 
   const question = getCurrentQuestion(session);
-  if (!question) {
-    router.replace('/setup');
-    return null;
-  }
+  if (!question) { router.replace('/setup'); return null; }
 
-  const canSubmit =
-    answerMode === 'freeform'
-      ? freeformText.trim().length > 0
-      : selectedOptionIndex !== null;
+  const canSubmit = answerMode === 'freeform' ? freeformText.trim().length > 0 : selectedOptionIndex !== null;
 
   function handleSubmit() {
     if (!session || !question || !canSubmit) return;
     setIsSubmitting(true);
 
-    const answerText =
-      answerMode === 'freeform'
-        ? freeformText.trim()
-        : question.multipleChoiceOptions[selectedOptionIndex!];
+    const answerText = answerMode === 'freeform'
+      ? freeformText.trim()
+      : question.multipleChoiceOptions[selectedOptionIndex!];
 
     const updated: SessionState = {
       ...session,
@@ -78,40 +68,38 @@ export default function InterviewPage() {
   const total = session.questions.length;
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
+    <div className="min-h-screen bg-cream">
+      {/* Nav */}
+      <header className="border-b border-charcoal/10 bg-cream/80 backdrop-blur-sm sticky top-0 z-20">
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center gap-3">
-          <Link
-            href="/setup"
-            className="flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700 transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
+          <Link href="/setup" className="flex items-center gap-1.5 text-sm text-charcoal/50 hover:text-charcoal transition-colors">
+            <ArrowLeft className="h-3.5 w-3.5" />
             Setup
           </Link>
-          <span className="text-slate-300">/</span>
-          <span className="text-sm font-medium text-slate-700">
+          <span className="text-charcoal/20">/</span>
+          <span className="text-sm font-medium text-charcoal/70">
             Question {current} of {total}
           </span>
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-6 py-10 space-y-6">
+      <main className="max-w-3xl mx-auto px-6 py-10 space-y-8">
         <ProgressBar current={current} total={total} />
 
         <QuestionCard question={question} />
 
         {/* Answer mode toggle */}
-        <div className="flex rounded-xl border border-slate-200 bg-white p-1 gap-1">
+        <div className="flex rounded-full border border-charcoal/15 bg-white p-1 gap-1">
           {(['freeform', 'multiple-choice'] as AnswerMode[]).map((mode) => (
             <button
               key={mode}
               type="button"
               onClick={() => setAnswerMode(mode)}
               className={cn(
-                'flex-1 rounded-lg py-2 text-sm font-medium transition-all',
+                'flex-1 rounded-full py-2 text-sm font-medium transition-all',
                 answerMode === mode
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-charcoal text-cream shadow-sm'
+                  : 'text-charcoal/50 hover:text-charcoal'
               )}
             >
               {mode === 'freeform' ? 'Write Answer' : 'Choose from Options'}
@@ -137,15 +125,12 @@ export default function InterviewPage() {
           type="button"
           onClick={handleSubmit}
           disabled={!canSubmit || isSubmitting}
-          className="w-full flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold px-8 py-3.5 transition-colors shadow-sm"
+          className="w-full flex items-center justify-center gap-2 rounded-full bg-charcoal hover:bg-charcoal-800 disabled:opacity-40 text-cream font-medium px-8 py-4 transition-colors text-sm"
         >
           {isSubmitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Submitting…
-            </>
+            <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
           ) : (
-            'Submit Answer'
+            <>Submit Answer <ArrowRight className="h-4 w-4" /></>
           )}
         </button>
       </main>
